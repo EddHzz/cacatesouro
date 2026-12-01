@@ -44,6 +44,21 @@ java -cp bin ClienteSwing        # terminal 3: jogador 2
 
 Cada cliente pede um nome. A partida começa quando o segundo jogador entra.
 
+## Janela ou texto muito pequenos
+
+Em telas de alta resolução (principalmente no Linux), a janela e os textos do cliente podem ficar pequenos demais.
+Para aumentar, inicie o cliente com a opção de escala:
+
+```
+java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing
+```
+
+Se ficar grande demais, use `1.5` no lugar de `2`. Para jogar em duas máquinas, acrescente o IP do servidor no fim:
+
+```
+java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing 192.168.0.10
+```
+
 ## Jogar com outra pessoa (duas máquinas)
 
 1. Na máquina que vai ser o **servidor**, descubra o IP na rede:
