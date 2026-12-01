@@ -64,7 +64,19 @@ java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing 192.168.0.10
 1. Na máquina que vai ser o **servidor**, descubra o IP na rede:
    - Linux: `ip addr` (procure algo como `192.168.x.x`)
    - Windows: `ipconfig` (campo "Endereço IPv4")
-2. Libere as portas **1099** e **1100** (TCP) no firewall dessa máquina.
+
+2. Libere as portas **1099** e **1100** (TCP) no firewall **só da máquina do servidor**. Os clientes não precisam liberar nada.
+   - Linux (ufw):
+     ```
+     sudo ufw allow 1099:1100/tcp
+     ```
+     Se aparecer "ufw: command not found", o firewall não está ativo e este passo pode ser pulado.
+   - Windows: abra o **PowerShell como administrador** e rode:
+     ```
+     New-NetFirewallRule -DisplayName "Caca ao Tesouro" -Direction Inbound -Protocol TCP -LocalPort 1099,1100 -Action Allow
+     ```
+     Se o Windows perguntar se o Java pode usar a rede, marque **Redes privadas** e clique em **Permitir acesso**.
+
 3. Inicie o servidor informando esse IP:
    ```
    java -cp bin JogoServidor 192.168.0.10
