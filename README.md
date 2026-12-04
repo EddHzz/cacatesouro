@@ -89,6 +89,21 @@ java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing 192.168.0.10
 
 No fim da partida, a janela mostra o resultado e oferece **Jogar de novo**. Não é preciso reiniciar o servidor.
 
+## Janela ou texto muito pequenos
+
+Em telas de alta resolução (principalmente no Linux), a janela e os textos do cliente podem ficar pequenos demais.
+Para aumentar, inicie o cliente com a opção de escala:
+
+```
+java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing
+```
+
+Se ficar grande demais, use `1.5` no lugar de `2`. Para jogar em duas máquinas, basta acrescentar o IP do servidor no fim, como antes:
+
+```
+java -Dsun.java2d.uiScale=2 -cp bin ClienteSwing 192.168.0.10
+```
+
 ## Como o jogo identifica cada jogador
 
 Ao entrar, o cliente recebe uma **credencial**: um token aleatório (UUID) que só ele conhece e a sua vaga (0 ou 1).
@@ -103,6 +118,7 @@ A cada nova partida os tokens são trocados.
 | O cliente conecta, mas trava ou dá erro ao jogar | Porta 1100 bloqueada ou servidor iniciado sem o IP | Libere a porta 1100 e inicie o servidor com o IP da rede |
 | "A partida já tem dois jogadores" | Já há uma partida em andamento | Espere ela terminar |
 | "Port already in use: 1099" | Já existe um servidor rodando | Feche o servidor anterior |
+| Janela ou texto muito pequenos | Tela de alta resolução | Inicie o cliente com `-Dsun.java2d.uiScale=2` (veja acima) |
 
 ## Arquivos
 
